@@ -1,0 +1,20 @@
+statista: https://www.statista.com/outlook/amo/app/games/music-games/worldwide
+- Total revenue in the Music Games market is projected to reach US$2.98bn in
+  2022.
+- US$1.30bn of that is in In-App purchase (43.6%)
+https://www.verifiedmarketreports.com/product/rhythm-games-market/
+- A lot of people start playing these games becuase they have pre-existing
+  songs they like
+- National Demographics:
+    North America           30%
+    Asia Pacific            45%
+    Europe                  12%
+    Latin America           06%
+    Middle East & Africa    07%
+- Asia Pacific led the market share due to significant technological growth and
+  consumer demand in countries like China and India. Asia Pacific emerged as
+  the fastest-growing region, driven by increasing technological adoption,
+  rising disposable incomes, and a growing consumer electronics market.
+- "At the core of monetization are song purchases, with the occasional light
+  decoratives in the mix for simple customization... Songs can be purchased
+  from gacha boxes", also "Tour Pass1"

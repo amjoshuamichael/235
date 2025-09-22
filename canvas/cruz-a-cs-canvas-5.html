@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<title>Screensaver</title>
+	<style>
+	canvas{
+		border:1px solid gray;
+	}
+    body{
+        font-family: sans-serif;
+    }
+        
+    button{
+        font-size:1.2em;
+    }
+        
+    section{
+        margin:.5em 0 .5em 0;
+    }
+	</style>
+	<script>
+		// #0 - in this class we will always use ECMAScript 5's "strict" mode
+		// See what 'use strict' does here:
+		// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions_and_function_scope/Strict_mode
+		"use strict";
+		
+        let paused = false;
+        let createRectangles = true;
+        let drawArcs = true;
+        let drawLines = true;
+
+        function setupUI() {
+            document.getElementById("btnPause").onclick = _ => paused = true;
+            document.getElementById("btnPlay").onclick = _ => paused = false;
+            document.getElementById("btnClear").onclick = clear;
+            document.getElementById("cbRectangles").onchange = e => createRectangles = e.target.checked;
+            document.getElementById("cbArcs").onchange = e => drawArcs = e.target.checked;
+            document.getElementById("cbLines").onchange = e => drawLines = e.target.checked;
+            document.querySelector("canvas").onmousemove = canvasClicked;
+        }
+
+        function clear() {
+			let canvas = document.querySelector("canvas");
+			let ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function drawRectangle(ctx, x, y, width, height, fillStyle="black", lineWidth=0, strokeStyle="black") {
+            ctx.save();
+            ctx.lineWidth = lineWidth; 
+			ctx.fillStyle = fillStyle; 
+			ctx.strokeStyle = strokeStyle; 
+            ctx.fillRect(x, y, width, height);
+            ctx.restore();
+        }
+
+		// #1 call the `init` function after the pages loads
+		window.onload = init;
+	
+        function getRandomColor(){
+            function getByte(){
+                return 55 + Math.round(Math.random() * 200);
+            }
+            return "rgba(" + getByte() + "," + getByte() + "," + getByte() + ",.8)";
+        }
+
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function canvasClicked(e) {
+            if (!createRectangles) return;
+
+            let rect = e.target.getBoundingClientRect();
+            let mouseX = e.clientX - rect.x;
+            let mouseY = e.clientY - rect.y;
+
+			let canvas = document.querySelector("canvas");
+			let ctx = canvas.getContext("2d");
+            
+            for (let i = 0; i < 10; i++) {
+                drawArc(ctx, 
+                    mouseX + Math.random() * 100,
+                    mouseY + Math.random() * 100,
+                    Math.random() * 20,
+                    getRandomColor(),
+                    2,
+                    "black",
+                )
+            }
+        }
+
+        function drawArc(ctx, x, y, radius, fillStyle="black", lineWidth=0, strokeStyle="black", startAngle = 0, endAngle = Math.PI * 2) {
+			ctx.lineWidth = lineWidth; 
+			ctx.fillStyle = fillStyle; 
+			ctx.strokeStyle = strokeStyle; 
+            ctx.beginPath();
+            ctx.arc(x, y, radius, startAngle, endAngle);
+            ctx.fill();
+            ctx.stroke();
+            ctx.closePath();
+        }
+
+        function drawLine(ctx, x1, y1, x2, y2, lineWidth=1, strokeStyle="black") {
+			ctx.lineWidth = lineWidth; 
+			ctx.strokeStyle = strokeStyle; 
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.closePath();
+        }
+
+        function drawRandomArc() {
+            setTimeout(drawRandomArc, 100);
+
+            if (paused || !drawArcs) return;
+
+			let canvas = document.querySelector("canvas");
+			let ctx = canvas.getContext("2d");
+
+			ctx.fillStyle = getRandomColor(); 
+            let x = Math.random() * canvas.width;
+            let y = Math.random() * canvas.height;
+            let r = Math.random() * 100;
+            let endAngle = Math.random() * Math.PI * 2;
+            drawArc(ctx, x, y, r, getRandomColor(), endAngle = endAngle);
+        }
+
+        function drawRandomLine() {
+            setTimeout(drawRandomLine, 100);
+
+            if (paused || !drawLines) return;
+
+			let canvas = document.querySelector("canvas");
+			let ctx = canvas.getContext("2d");
+
+			ctx.fillStyle = getRandomColor(); 
+            let x1 = Math.random() * canvas.width;
+            let y1 = Math.random() * canvas.height;
+            let x2 = Math.random() * canvas.width;
+            let y2 = Math.random() * canvas.height;
+            drawLine(ctx, x1, y1, x2, x2, 3, getRandomColor());
+        }
+
+        function drawRandomRect() {
+            setTimeout(drawRandomRect, 100);
+
+            if (paused) return;
+
+			let canvas = document.querySelector("canvas");
+			let ctx = canvas.getContext("2d");
+
+            let x = Math.random() * canvas.width;
+            let y = Math.random() * canvas.height;
+            let w = Math.random() * 100;
+            let h = Math.random() * 100;
+            drawRectangle(ctx, x, y, w, h, getRandomColor())
+
+            for (let i = 0; i < 10; i++) {
+                setTimeout(_ => {
+                    let canvas = document.querySelector("canvas");
+                    let ctx = canvas.getContext("2d");
+                    ctx.fillStyle = getRandomColor(); 
+                    ctx.fillRect(x + i * 10, y + i * 10, w, h);
+                }, i * 100);
+            }
+        }
+
+		function init() {
+			console.log("page loaded!");
+			
+			let canvas = document.querySelector("canvas");
+			let ctx = canvas.getContext("2d");
+			
+			ctx.fillStyle = "red"; 
+			ctx.fillRect(20,20,600,440); 
+			ctx.fillStyle = "blue"; 
+			ctx.fillRect(40,40,40,40); 
+			ctx.fillStyle = "green"; 
+			ctx.fillRect(100,100,40,40); 
+
+            ctx.lineWidth = 10; 
+			ctx.fillStyle = "yellow"; 
+			ctx.strokeStyle = "green"; 
+            ctx.beginPath();
+            ctx.rect(200, 20, 150, 100);
+            ctx.fill();
+            ctx.stroke();
+            ctx.closePath();
+
+            drawRectangle(ctx, 20, 20, 600, 440, "red")
+            drawRectangle(ctx, 40, 40, 40, 40, "blue")
+            drawRectangle(ctx, 100, 100, 40, 40, "green")
+            drawRectangle(ctx, 200, 20, 150, 100, "yellow", 10, "green")
+            drawArc(ctx, 400, 75, 50,  "orange", 2, "black", 0);
+            drawArc(ctx, 300, 275, 50, "purple", 2, "black", 0, Math.PI);
+            drawArc(ctx, 400, 200, 25, "white", 2, "black");
+            drawArc(ctx, 200, 200, 25, "white", 2, "black");
+
+            drawLine(ctx, 25, 420, 625, 420, 1, "purple");
+
+            drawArc(ctx,100,100,50,"green",10,"pink",0,Math.PI);
+            drawLine(ctx,1,100,640,300);
+            drawLine(ctx,0,100,640,300,10,"coral");
+
+            requestAnimationFrame(drawRandomRect);
+            requestAnimationFrame(drawRandomArc);
+            requestAnimationFrame(drawRandomLine);
+            setupUI();
+		}
+	</script>
+</head>
+<body>
+	<canvas width="640" height="480">
+		Get a real browser!
+	</canvas>
+    <section>
+      <button id="btnPlay">Play</button>
+      <button id="btnPause">Pause</button>
+      <button id="btnClear">Clear</button>
+    </section>
+    <section>
+      <span>
+        <input type="checkbox" id="cbRectangles" checked>
+        <label for="cbRectangles">Rectangles</label>
+      </span>
+      <span>
+        <input type="checkbox" id="cbArcs" checked>
+        <label for="cbArcs">Continuously Draw Arcs</label>
+      </span>
+      <span>
+        <input type="checkbox" id="cbLines" checked>
+        <label for="cbLines">Continuously Draw Lines</label>
+      </span>
+    </section>
+    <section>
+      <p>Click on the screen to "spraypaint" rectangles (you probably want the screensaver to be paused)</p>
+    </section>
+</body>
+</html>

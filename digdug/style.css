@@ -1,0 +1,75 @@
+@font-face {
+    font-family: "Editorial New";
+    font-style: normal;
+    src: url("https://aaaa.sh/fonts/editorialnew-regular.woff2") format("woff2");
+}
+
+p, h2, h3 {
+    color: #111;
+}
+
+p {
+    font-family: Inter;
+}
+
+h1, h2, h3 {
+    font-family: "Editorial New";
+}
+
+h1 { 
+    color: #FF776C;
+    border-bottom: 1px solid #FF9C6B;
+}
+
+blockquote { 
+    background-color: lightgray;
+    padding: 1rem;
+}
+
+img {
+    border: solid 6px #00AA81;
+    border-radius: 2px;
+}
+
+footer {
+    border-top: 1px solid #FF9C6B;
+    color: #fffff3; 
+    padding: 10px;
+}
+
+body {
+    background-color: #111;
+}
+
+img {
+    border: solid 6px #00AA81;
+}
+
+a { 
+    color: #00AA81;
+}
+
+a:active { 
+    color: #03795C;
+}
+
+a:visited { 
+    color: #991BE2;
+}
+
+p.blockquote {
+    margin-left: 100px;
+}
+
+img.over {
+    float: right;
+    margin: 0 12px;
+}
+
+main {
+    border: 1px solid black;
+    margin: 0 auto;
+    width: 80vw;
+    padding: 2rem;
+    background-color: #fffff3;
+}

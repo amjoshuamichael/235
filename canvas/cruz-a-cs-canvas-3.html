@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<title>First Canvas</title>
+	<style>
+	canvas{
+		border:1px solid gray;
+	}
+    body{
+        font-family: sans-serif;
+    }
+        
+    button{
+        font-size:1.2em;
+    }
+        
+    section{
+        margin:.5em 0 .5em 0;
+    }
+	</style>
+	<script>
+		// #0 - in this class we will always use ECMAScript 5's "strict" mode
+		// See what 'use strict' does here:
+		// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions_and_function_scope/Strict_mode
+		"use strict";
+		
+		// #1 call the `init` function after the pages loads
+		window.onload = init;
+	
+        function getRandomColor(){
+            function getByte(){
+                return 55 + Math.round(Math.random() * 200);
+            }
+            return "rgba(" + getByte() + "," + getByte() + "," + getByte() + ",.8)";
+        }
+
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function drawRandomRect() {
+			let canvas = document.querySelector("canvas");
+			let ctx = canvas.getContext("2d");
+
+			ctx.fillStyle = getRandomColor(); 
+            let x = Math.random() * canvas.width;
+            let y = Math.random() * canvas.height;
+            let w = Math.random() * 100;
+            let h = Math.random() * 100;
+			ctx.fillRect(x, y, w, h);
+
+            for (let i = 0; i < 10; i++) {
+                setTimeout(_ => {
+                    let canvas = document.querySelector("canvas");
+                    let ctx = canvas.getContext("2d");
+                    ctx.fillStyle = getRandomColor(); 
+                    ctx.fillRect(x + i * 10, y + i * 10, w, h);
+                }, i * 100);
+            }
+
+            setTimeout(drawRandomRect, 100);
+        }
+
+		function init(){
+			console.log("page loaded!");
+			
+			let canvas = document.querySelector("canvas");
+			let ctx = canvas.getContext("2d");
+			
+			ctx.fillStyle = "red"; 
+			ctx.fillRect(20,20,600,440); 
+			ctx.fillStyle = "blue"; 
+			ctx.fillRect(40,40,40,40); 
+			ctx.fillStyle = "green"; 
+			ctx.fillRect(100,100,40,40); 
+
+            ctx.lineWidth = 10; 
+			ctx.fillStyle = "yellow"; 
+			ctx.strokeStyle = "green"; 
+            ctx.beginPath();
+            ctx.rect(200, 20, 150, 100);
+            ctx.fill();
+            ctx.stroke();
+            ctx.closePath();
+
+			ctx.lineWidth = 3; 
+			ctx.fillStyle = "purple"; 
+			ctx.strokeStyle = "pink"; 
+            ctx.beginPath();
+            ctx.arc(400, 75, 50, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.stroke();
+            ctx.closePath();
+
+			ctx.lineWidth = 3; 
+			ctx.fillStyle = "purple"; 
+			ctx.strokeStyle = "black"; 
+            ctx.beginPath();
+            ctx.arc(300, 275, 50, 0, Math.PI);
+            ctx.fill();
+            ctx.stroke();
+            ctx.closePath();
+
+			ctx.lineWidth = 2; 
+			ctx.fillStyle = "white"; 
+			ctx.strokeStyle = "black"; 
+            ctx.beginPath();
+            ctx.arc(200, 200, 25, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.stroke();
+            ctx.closePath();
+
+			ctx.lineWidth = 2; 
+			ctx.fillStyle = "white"; 
+			ctx.strokeStyle = "black"; 
+            ctx.beginPath();
+            ctx.arc(400, 200, 25, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.stroke();
+            ctx.closePath();
+
+			ctx.lineWidth = 20; 
+			ctx.fillStyle = "pink"; 
+			ctx.strokeStyle = "purple"; 
+            ctx.beginPath()
+            ctx.moveTo(25, 420);
+            ctx.lineTo(625, 420);
+            ctx.stroke();
+
+            requestAnimationFrame(drawRandomRect);
+		}
+	</script>
+</head>
+<body>
+	<canvas width="640" height="480">
+		Get a real browser!
+	</canvas>
+</body>
+</html>

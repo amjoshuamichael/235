@@ -1,0 +1,39 @@
+@font-face {
+    font-family: "Commit Mono";
+    font-style: normal;
+    src: url("https://aaaa.sh/fonts/commitmono-regular.woff2") format("woff2");
+}
+
+body {
+    background-color: #fffff3;
+}
+
+p, h1, h2, h3 {
+    font-family: "Commit Mono";
+}
+
+#me-pic {
+    height: 400px;
+    float: right;
+}
+
+main {
+    margin: 0 auto;
+    width: 80vw;
+}
+
+:root {
+    --tonic: rgb(151, 162, 157);
+    --supertonic: rgb(122, 146, 74);
+    --median: rgb(239, 200, 56);
+    --subdominant: rgb(237, 145, 62);
+    --dominant: rgb(229, 73, 68);
+    --submedian: rgb(211, 104, 124);
+    --leading: rgb(130, 111, 132);
+}
+
+a          { color: var(--median); }
+a:visited  { color: var(--tonic); }
+a:hover    { color: var(--subdominant); }
+a:focus    { color: var(--supertonic); }
+a:active   { color: var(--dominant); }

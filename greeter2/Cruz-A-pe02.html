@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
+        <title>Greeter 2</title>
+        <style>
+            @font-face {
+                font-family: "Marlin Soft";
+                src: url("https://aaaa.sh/fonts/marlinsoft-medium.woff2") format("woff2");
+                font-weight: normal;
+                font-style: normal;
+            }
+
+            button, p {
+                font-family: "Marlin Soft";
+            }
+
+            #buttons-group {
+                display: flex;
+                gap: 20px;
+                align-items: center;
+            }
+
+            #buttons-group button {
+                width: 150px;
+                height: 50px;
+                font-size: 14px;
+            }
+
+            #names-group {
+                display: flex;
+                flex-direction: column;
+            }
+
+            #names-group input {
+                width: 400px;
+                font-size: 40px;
+            }
+
+            @media only screen and (min-width: 1024px) {
+                body {
+                    background-color: red;
+                    padding: 100px;
+                }
+            }
+        </style>
+        <script>
+            window.onload = () => {
+                let firstNameEl = document.getElementById("first-name");
+                let lastNameEl  = document.getElementById("last-name");
+                let outputEl    = document.getElementById("output");
+                let shoutEl     = document.getElementById("shout");
+
+                outputEl.style = "background-color: yellow; color: red";
+
+                let greet = greeting => {
+                    let firstName = firstNameEl.value.trim();
+                    if (!firstName) firstName = "Peter";
+                    let lastName  = lastNameEl .value.trim();
+                    if (!lastName)  lastName = "Parker";
+                    outputEl.innerText = `${greeting}, ${firstName} ${lastName}!`;
+                    if (shoutEl.checked) outputEl.innerText = outputEl.innerText.toUpperCase();
+                }
+
+                document.getElementById("btn-hello").onclick = () => greet("hello");
+                document.getElementById("btn-goodbye").onclick = () => greet("goodbye");
+            }
+        </script>
+    </head>
+    <body>
+        <div id="buttons-group">
+            <button id="btn-hello">Say Hello</button>
+            <button id="btn-goodbye">Say Goodbye</button>
+            <input type="checkbox" for="shout" id="shout"></input>
+            <label for="shout">Shout!</label>
+        </div>
+        <hr>
+        <div id="names-group">
+            <input for="first-name" id="first-name"></input>
+            <input for="last-name" id="last-name"></input>
+        </div>
+        <p id="output">Loading...</p>
+    </body>
+</html>
